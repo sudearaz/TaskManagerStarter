@@ -101,6 +101,15 @@ fun TaskScreenContent(
 
                 uiState.tasks.isEmpty() -> {
                     // TODO Q5-2: Display a helpful message that there are no tasks.
+                    @Composable
+                    fun WelcomeCard(userName: String) {
+                        Card {
+                            Column(modifier = Modifier.padding(16.dp)) {
+                                Text("no tasks")
+                                Text(userName, style = MaterialTheme.typography.titleLarge)
+                            }
+                        }
+                    }
                 }
 
                 else -> {
