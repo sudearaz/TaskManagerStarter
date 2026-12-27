@@ -103,6 +103,10 @@ fun TaskScreenContent(
             when {
                 uiState.isLoading -> {
                     // TODO Q5-1: Display a CircularProgressIndicator.
+                    uiState.isLoading -> {
+                        CircularProgressIndicator()
+
+                    }
                 }
 
                 uiState.tasks.isEmpty() -> {
