@@ -14,37 +14,3 @@
 </manifest>
 
 
-    // TODO 1
-    var isCompleted by remember { mutableStateOf(false) }
-    // TODO 2
-    Text(if (isCompleted) "Completed" else "Not Completed")
-    // TODO 3
-    isCompleted = !isCompleted
-    // Preview
-    TaskItemScreen()
-
-
-    // TODO 1
-    private val _tasks = mutableStateListOf(Task(1, "A", false), Task(2, "B", false))
-    val tasks: List<Task> get() = _tasks
-// TODO 2
-val i = _tasks.indexOfFirst { it.id == taskId }
-if (i != -1) _tasks[i] = _tasks[i].copy(isCompleted = !_tasks[i].isCompleted)
-// TODO 3
-val tasks = viewModel.tasks
-// TODO 4
-tasks.forEach { Text("${it.title} - ${if (it.isCompleted) "Completed" else "Not Completed"}") }
-// TaskRow TODO
-navController.navigate("taskDetail/${Uri.encode(task.title)}")
-
-
-
-// TODO 1
-composable("tasks") {
-val vm: TaskViewModel = viewModel()
-Column(Modifier.statusBarsPadding()) { vm.tasks.forEach { TaskRow(it, navController) } }
-}
-// TODO 2
-composable("taskDetail/{title}") { TaskDetailScreen(it.arguments?.getString("title") ?: "") }
-// TODO 4
-Text(title)
