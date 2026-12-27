@@ -29,6 +29,7 @@ class TaskRepository {
     fun observeTasks(): Flow<List<Task>> {
         // TODO Q4-1: Return the task stream as a read-only Flow.
         // Hint: use _tasks.asStateFlow().
+        val tasks = viewModel.tasks
         return flowOf(initialTasks)
     }
 
@@ -37,6 +38,8 @@ class TaskRepository {
      */
     suspend fun addTask(title: String) {
         // TODO Q3-1: Create a Task with a unique id and append it to _tasks.value.
+        val _tasks = mutableStateListOf(Task(1, "A", false), Task(2, "B", false))
+        val tasks: List<Task> get() = _tasks
         // Suggested description: "No description provided."
         // Do not replace the entire existing list.
     }
@@ -47,5 +50,8 @@ class TaskRepository {
     suspend fun updateTaskCompletion(taskId: Int, isCompleted: Boolean) {
         // TODO Q3-2: Update only the task whose id matches taskId.
         // Keep all other task properties and list entries unchanged.
+        val i = _tasks.indexOfFirst { it.id == taskId }
+        if (i != -1) _tasks[i] = _tasks[i].copy(isCompleted = !_tasks[i].isCompleted)
+
     }
 }
