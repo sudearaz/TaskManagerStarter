@@ -85,6 +85,12 @@ fun TaskScreenContent(
                 Button(
                     onClick = {
                         // TODO Q2-1: Trim and validate taskTitle.
+                        onClick = {
+                            val trimmedTitle = taskTitle.trim()
+                             if (trimmedTitle.isNotEmpty())
+                                 onAddTask(trimmedTitle)
+                            taskTitle =""
+                        }
                         // If it is not blank, call onAddTask(...) and clear the field.
                     }
                 ) {
@@ -114,6 +120,7 @@ fun TaskScreenContent(
 
                 else -> {
                     // TODO Q1-1: Display uiState.tasks in a LazyColumn.
+
                     // Reuse TaskItem for every row.
                     // TODO Q2-2: Pass a callback that calls onTaskCompletionChange()
                     TaskCompletionChange()
